@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:19.0-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1" --health-interval 2s --health-retries 30
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgres://postgres:ci-only@localhost/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: backend
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - name: The committed API description is current
+        run: cargo run --locked -- openapi > ../frontend/openapi.json && git diff --exit-code ../frontend/openapi.json
+      - run: cargo install cargo-audit --locked --version 0.23.0
+      - run: cargo audit
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - run: npm ci && npm ci --prefix typegen
+      - name: The committed types are current
+        run: npm run types && git diff --exit-code src/api/schema.ts
+      - run: npm run rtl
+      - run: npm test
+      - run: npm run build
+      - run: npm audit && npm audit --prefix typegen
+
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          cp .env.example .env
+          for key in POSTGRES_PASSWORD ENCRYPTION_KEY; do echo "$key=$(openssl rand -hex 32)"; done >> .env
+      - run: docker compose up -d --build --wait
+      - run: curl --fail --silent http://localhost:8080/healthz
+      - name: Demo data, then the browser flow
+        run: |
+          export DEMO_PASSWORD="$(openssl rand -hex 16)"
+          docker compose exec -T -e DEMO_PASSWORD app /crewvana seed
+          docker compose run --rm --build e2e
+      - if: failure()
+        run: docker compose logs

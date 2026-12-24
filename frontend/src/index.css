@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* Warm neutrals, indigo for actions, coral for what needs attention. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f7f5f0, #13121d);
+  --surface: light-dark(#ffffff, #1c1a2b);
+  --soft: light-dark(#efece5, #262438);
+  --ink: light-dark(#201d33, #eceaf4);
+  --muted: light-dark(#635f73, #a7a4b9);
+  --line: light-dark(#dedad0, #3b3957);
+  --accent: light-dark(#3d3a8c, #a5a1f0);
+  --on-accent: light-dark(#ffffff, #17152b);
+  --alert: light-dark(#b23f27, #ff8f75);
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-alert: var(--alert);
+  --animate-enter: enter 0.18s ease-out;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}
+
+@utility card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px -8px rgb(0 0 0 / 0.08);
+}
+
+/* A day off in the crew strip. */
+@utility hatched {
+  background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 6px);
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}

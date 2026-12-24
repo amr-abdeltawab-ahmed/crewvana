@@ -1,0 +1,9 @@
+{
+  "name": "crewvana-typegen",
+  "private": true,
+  "description": "openapi-typescript needs TypeScript 5, so it lives apart from the app.",
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3"
+  }
+}

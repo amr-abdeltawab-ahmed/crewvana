@@ -1,0 +1,4744 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Crewvana",
+    "description": "",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/audit": {
+      "get": {
+        "operationId": "audit",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_AuditEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/forgot": {
+      "post": {
+        "operationId": "forgot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Forgot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/auth/password": {
+      "post": {
+        "operationId": "password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/tokens/{token}": {
+      "get": {
+        "operationId": "link",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Link"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "use_link",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/company": {
+      "put": {
+        "operationId": "update_company",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Company"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contracts/{id}": {
+      "patch": {
+        "operationId": "update_contract",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/departments": {
+      "get": {
+        "operationId": "departments",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrgUnit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_department",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgUnitInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgUnit"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/departments/{id}": {
+      "delete": {
+        "operationId": "delete_department",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      },
+      "patch": {
+        "operationId": "update_department",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgUnitInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgUnit"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{id}": {
+      "get": {
+        "summary": "The file, always to be saved and never shown by the browser in this site's name.",
+        "operationId": "download",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees": {
+      "get": {
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_DirectoryEntry"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewEmployee"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Employee"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}": {
+      "get": {
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Employee"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Employee"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}/balances": {
+      "get": {
+        "operationId": "balances",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Balance"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}/balances/adjust": {
+      "post": {
+        "operationId": "adjust_balance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees/{id}/components": {
+      "get": {
+        "operationId": "employee_components",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignedComponents"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "set_employee_components",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignedComponents"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees/{id}/contracts": {
+      "get": {
+        "operationId": "contracts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Contract"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "add_contract",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees/{id}/documents": {
+      "get": {
+        "operationId": "list_documents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EmployeeDocument"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "add_document",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shared",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "leave_request_id",
+            "in": "query",
+            "description": "One of the same person's requests.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}/erase": {
+      "post": {
+        "operationId": "erase",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EraseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees/{id}/invite": {
+      "post": {
+        "operationId": "invite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}/job-changes": {
+      "get": {
+        "operationId": "history",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobChange"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "add",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobChangeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees/{id}/leaving": {
+      "post": {
+        "operationId": "record_leaving",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeavingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      },
+      "delete": {
+        "operationId": "undo_leaving",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/employees/{id}/private": {
+      "get": {
+        "operationId": "private",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Private"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "save_private",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Private"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Private"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/holidays": {
+      "get": {
+        "operationId": "holidays",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Holiday"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "add_holiday",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Holiday"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Holiday"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/holidays/{day}": {
+      "delete": {
+        "operationId": "delete_holiday",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/leave-calendar": {
+      "get": {
+        "operationId": "leave_calendar",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Away"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leave-requests": {
+      "get": {
+        "operationId": "leave_requests",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "description": "`approvals` for what waits for the viewer's decision; otherwise one person's history.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employee_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_LeaveRequest"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_leave_request",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeaveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveRequest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leave-requests/preview": {
+      "post": {
+        "operationId": "preview_leave",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeaveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveCost"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leave-requests/{id}": {
+      "get": {
+        "operationId": "leave_request",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveRequest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leave-requests/{id}/approve": {
+      "post": {
+        "operationId": "approve_leave",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/leave-requests/{id}/cancel": {
+      "post": {
+        "operationId": "cancel_leave",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/leave-requests/{id}/reject": {
+      "post": {
+        "operationId": "reject_leave",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/leave-types": {
+      "get": {
+        "operationId": "leave_types",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LeaveType"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_leave_type",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeaveTypeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leave-types/{id}": {
+      "patch": {
+        "operationId": "update_leave_type",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeaveTypeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "update_me",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "operationId": "notifications",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notifications"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/read": {
+      "post": {
+        "operationId": "read_notifications",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/org": {
+      "get": {
+        "summary": "The org chart: who has not left, and who they report to.",
+        "operationId": "chart",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DirectoryEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pay-adjustments": {
+      "get": {
+        "operationId": "list_pay_adjustments",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_PayAdjustment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_pay_adjustment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayAdjustmentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayAdjustment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pay-adjustments/{id}": {
+      "delete": {
+        "operationId": "delete_pay_adjustment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/pay-components": {
+      "get": {
+        "operationId": "list_pay_components",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PayComponent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_pay_component",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayComponentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayComponent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pay-components/{id}": {
+      "patch": {
+        "operationId": "update_pay_component",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayComponentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayComponent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pay-rules": {
+      "get": {
+        "operationId": "list_pay_rules",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PayRule"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_pay_rule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayRule"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pay-rules/{id}": {
+      "patch": {
+        "operationId": "update_pay_rule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayRule"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payroll-runs": {
+      "get": {
+        "operationId": "payroll_runs",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PayrollRun"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_payroll_run",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPayrollRun"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollRunDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payroll-runs/{id}": {
+      "get": {
+        "operationId": "payroll_run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollRunDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete_payroll_run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/payroll-runs/{id}/export.csv": {
+      "get": {
+        "operationId": "export_payroll_run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payroll-runs/{id}/finalize": {
+      "post": {
+        "operationId": "finalize_payroll_run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/payroll-runs/{id}/recalculate": {
+      "post": {
+        "operationId": "recalculate_payroll_run",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollRunDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payslips": {
+      "get": {
+        "operationId": "list_payslips",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Payslip"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payslips/{id}": {
+      "get": {
+        "operationId": "payslip",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Payslip"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payslips/{id}/pdf": {
+      "get": {
+        "summary": "In the language of the request.",
+        "operationId": "payslip_pdf",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/positions": {
+      "get": {
+        "operationId": "positions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrgUnit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_position",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgUnitInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgUnit"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/positions/{id}": {
+      "delete": {
+        "operationId": "delete_position",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      },
+      "patch": {
+        "operationId": "update_position",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgUnitInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgUnit"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/setup": {
+      "get": {
+        "operationId": "setup_state",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupState"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "setup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Setup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "accounts",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Account"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "patch": {
+        "operationId": "set_access",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Access"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Access": {
+        "type": "object",
+        "description": "The whole state of an account's access.",
+        "required": [
+          "is_admin",
+          "is_hr",
+          "disabled"
+        ],
+        "properties": {
+          "disabled": {
+            "type": "boolean"
+          },
+          "is_admin": {
+            "type": "boolean"
+          },
+          "is_hr": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "is_admin",
+          "is_hr",
+          "status"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_admin": {
+            "type": "boolean"
+          },
+          "is_hr": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/AccountStatus"
+          }
+        }
+      },
+      "AccountStatus": {
+        "type": "string",
+        "enum": [
+          "none",
+          "invited",
+          "active",
+          "disabled"
+        ]
+      },
+      "Accrual": {
+        "type": "string",
+        "enum": [
+          "upfront",
+          "monthly"
+        ]
+      },
+      "Adjustment": {
+        "type": "object",
+        "required": [
+          "half_days",
+          "reason",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "recorded_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email of who recorded it."
+          }
+        }
+      },
+      "AdjustmentInput": {
+        "type": "object",
+        "required": [
+          "leave_type_id",
+          "year",
+          "half_days",
+          "reason"
+        ],
+        "properties": {
+          "half_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Added to the balance; negative takes away."
+          },
+          "leave_type_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AssignedComponents": {
+        "type": "object",
+        "description": "All the components one person has.",
+        "required": [
+          "component_ids"
+        ],
+        "properties": {
+          "component_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "AuditEntry": {
+        "type": "object",
+        "description": "Who did what. Field names only, never their values.",
+        "required": [
+          "id",
+          "at",
+          "action",
+          "fields"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "description": "UTC, RFC 3339."
+          },
+          "employee": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "employee_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Away": {
+        "type": "object",
+        "description": "Someone away. Colleagues get no type.",
+        "required": [
+          "employee_id",
+          "employee",
+          "start_date",
+          "end_date",
+          "starts_midday",
+          "ends_midday",
+          "status"
+        ],
+        "properties": {
+          "employee": {
+            "type": "string"
+          },
+          "employee_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "ends_midday": {
+            "type": "boolean"
+          },
+          "leave_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leave_type_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leave_type_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "starts_midday": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "Balance": {
+        "type": "object",
+        "description": "One leave type in one year.",
+        "required": [
+          "leave_type_id",
+          "name",
+          "year",
+          "entitled",
+          "carried",
+          "adjusted",
+          "taken",
+          "pending",
+          "accrued",
+          "available",
+          "lapses",
+          "adjustments"
+        ],
+        "properties": {
+          "accrued": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Of `entitled`, by today."
+          },
+          "adjusted": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "adjustments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Adjustment"
+            },
+            "description": "For HR only."
+          },
+          "available": {
+            "type": "integer",
+            "format": "int32",
+            "description": "`accrued + carried + adjusted - taken - pending`."
+          },
+          "carried": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "entitled": {
+            "type": "integer",
+            "format": "int32",
+            "description": "For the whole year."
+          },
+          "lapses": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Above the carry-over cap if nothing more is booked."
+          },
+          "leave_type_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pending": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taken": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Bracket": {
+        "type": "object",
+        "required": [
+          "over_minor",
+          "rate_bp"
+        ],
+        "properties": {
+          "over_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rate_bp": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Can": {
+        "type": "object",
+        "description": "What the viewer may do with this record.",
+        "required": [
+          "edit",
+          "view_private",
+          "edit_private",
+          "edit_contact",
+          "view_contracts",
+          "edit_contracts",
+          "view_jobs",
+          "edit_jobs",
+          "invite",
+          "offboard"
+        ],
+        "properties": {
+          "edit": {
+            "type": "boolean"
+          },
+          "edit_contact": {
+            "type": "boolean"
+          },
+          "edit_contracts": {
+            "type": "boolean"
+          },
+          "edit_jobs": {
+            "type": "boolean"
+          },
+          "edit_private": {
+            "type": "boolean"
+          },
+          "invite": {
+            "type": "boolean"
+          },
+          "offboard": {
+            "type": "boolean",
+            "description": "Record a leaving, undo it, erase."
+          },
+          "view_contracts": {
+            "type": "boolean"
+          },
+          "view_jobs": {
+            "type": "boolean"
+          },
+          "view_private": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Company": {
+        "type": "object",
+        "required": [
+          "name",
+          "time_zone",
+          "currency",
+          "currency_decimals",
+          "work_days",
+          "today"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "currency_decimals": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string"
+          },
+          "today": {
+            "type": "string",
+            "description": "Today in the company's time zone, YYYY-MM-DD."
+          },
+          "work_days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "CompanyInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "time_zone",
+          "work_days"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string"
+          },
+          "work_days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "1 is Monday, 7 is Sunday."
+          }
+        }
+      },
+      "Contract": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "start",
+          "salary_minor"
+        ],
+        "properties": {
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last day; none for an open-ended contract."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ContractKind"
+          },
+          "salary_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "start": {
+            "type": "string"
+          }
+        }
+      },
+      "ContractInput": {
+        "type": "object",
+        "required": [
+          "kind",
+          "start",
+          "salary_minor"
+        ],
+        "properties": {
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ContractKind"
+          },
+          "salary_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "start": {
+            "type": "string"
+          }
+        }
+      },
+      "ContractKind": {
+        "type": "string",
+        "enum": [
+          "permanent",
+          "fixed_term",
+          "intern",
+          "contractor"
+        ]
+      },
+      "Credentials": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "DecisionInput": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectoryEntry": {
+        "type": "object",
+        "description": "What everyone may know about a colleague.",
+        "required": [
+          "id",
+          "number",
+          "full_name"
+        ],
+        "properties": {
+          "department": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "department_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "department_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "manager": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The manager's name."
+          },
+          "manager_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "work_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Employee": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DirectoryEntry"
+          },
+          {
+            "type": "object",
+            "required": [
+              "erased",
+              "can"
+            ],
+            "properties": {
+              "account": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AccountStatus",
+                    "description": "For HR and admins."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "can": {
+                "$ref": "#/components/schemas/Can"
+              },
+              "erased": {
+                "type": "boolean"
+              },
+              "hire_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "For HR and the person themselves."
+              },
+              "last_day": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The same; set once a leaving is recorded."
+              }
+            }
+          }
+        ]
+      },
+      "EmployeeDocument": {
+        "type": "object",
+        "description": "What is known about a file, without the file.",
+        "required": [
+          "id",
+          "category",
+          "name",
+          "content_type",
+          "size",
+          "shared",
+          "created_at"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "contract, identity, medical or other."
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "UTC, RFC 3339."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "leave_request_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The leave request a certificate is for."
+          },
+          "name": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean",
+            "description": "Whether the person sees it; they always see medical ones."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "EmployeeInput": {
+        "type": "object",
+        "required": [
+          "full_name",
+          "work_email",
+          "hire_date"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "hire_date": {
+            "type": "string"
+          },
+          "work_email": {
+            "type": "string"
+          }
+        }
+      },
+      "EraseInput": {
+        "type": "object",
+        "required": [
+          "confirm"
+        ],
+        "properties": {
+          "confirm": {
+            "type": "string",
+            "description": "The person's full name, typed."
+          }
+        }
+      },
+      "ErrorBody": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        }
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "fields"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object",
+            "description": "Field name to message.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "In the language of the request."
+          }
+        }
+      },
+      "FirstContract": {
+        "type": "object",
+        "required": [
+          "kind",
+          "salary_minor"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ContractKind"
+          },
+          "salary_minor": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Forgot": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "Holiday": {
+        "type": "object",
+        "required": [
+          "day",
+          "name"
+        ],
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Invitation": {
+        "type": "object",
+        "required": [
+          "linked"
+        ],
+        "properties": {
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shown once, when the server cannot send it by email."
+          },
+          "linked": {
+            "type": "boolean",
+            "description": "The email already had an account, which now belongs to this record."
+          }
+        }
+      },
+      "JobChange": {
+        "type": "object",
+        "required": [
+          "id",
+          "effective_on"
+        ],
+        "properties": {
+          "department": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "department_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "department_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "effective_on": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "manager": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The manager's name."
+          },
+          "manager_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For HR only."
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "recorded_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email of who recorded it; for HR only."
+          }
+        }
+      },
+      "JobChangeInput": {
+        "type": "object",
+        "description": "All three from that day on: one left out means none.",
+        "required": [
+          "effective_on"
+        ],
+        "properties": {
+          "department_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "effective_on": {
+            "type": "string"
+          },
+          "manager_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "LeaveCost": {
+        "type": "object",
+        "required": [
+          "half_days"
+        ],
+        "properties": {
+          "half_days": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LeaveInput": {
+        "type": "object",
+        "required": [
+          "leave_type_id",
+          "start_date",
+          "end_date"
+        ],
+        "properties": {
+          "employee_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Oneself if left out; only HR names someone else."
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "ends_midday": {
+            "type": "boolean"
+          },
+          "leave_type_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "private_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Kept only on one's own request."
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "starts_midday": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LeaveRequest": {
+        "type": "object",
+        "description": "A request as far as the viewer may know it: what is hidden from them is null.",
+        "required": [
+          "id",
+          "employee_id",
+          "employee",
+          "start_date",
+          "end_date",
+          "starts_midday",
+          "ends_midday",
+          "half_days",
+          "status",
+          "may_decide",
+          "may_cancel"
+        ],
+        "properties": {
+          "decision_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "employee": {
+            "type": "string"
+          },
+          "employee_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "ends_midday": {
+            "type": "boolean"
+          },
+          "half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "leave_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leave_type_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leave_type_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "may_cancel": {
+            "type": "boolean"
+          },
+          "may_decide": {
+            "type": "boolean"
+          },
+          "private_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "starts_midday": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "description": "pending, approved, rejected or cancelled."
+          }
+        }
+      },
+      "LeaveType": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "paid",
+          "tracks_balance",
+          "confidential",
+          "annual_half_days",
+          "accrual",
+          "carry_cap_half_days",
+          "archived"
+        ],
+        "properties": {
+          "accrual": {
+            "$ref": "#/components/schemas/Accrual"
+          },
+          "annual_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "carry_cap_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "confidential": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paid": {
+            "type": "boolean"
+          },
+          "tracks_balance": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LeaveTypeInput": {
+        "type": "object",
+        "description": "The whole type. `paid` and `tracks_balance` are fixed once it exists.",
+        "required": [
+          "name",
+          "paid",
+          "tracks_balance",
+          "confidential",
+          "annual_half_days",
+          "accrual",
+          "carry_cap_half_days"
+        ],
+        "properties": {
+          "accrual": {
+            "$ref": "#/components/schemas/Accrual"
+          },
+          "annual_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "carry_cap_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "confidential": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paid": {
+            "type": "boolean"
+          },
+          "tracks_balance": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LeavingInput": {
+        "type": "object",
+        "required": [
+          "last_day",
+          "end_access"
+        ],
+        "properties": {
+          "end_access": {
+            "type": "boolean",
+            "description": "Disable the account now, not only after the last day."
+          },
+          "last_day": {
+            "type": "string"
+          },
+          "manager_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Who takes over the reports; needed when there are any."
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "description": "What an invitation or reset link is for.",
+        "required": [
+          "purpose",
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/Purpose"
+          }
+        }
+      },
+      "Locale": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ar"
+        ]
+      },
+      "Me": {
+        "type": "object",
+        "description": "The signed-in person and the company.",
+        "required": [
+          "email",
+          "locale",
+          "is_admin",
+          "is_hr",
+          "company"
+        ],
+        "properties": {
+          "company": {
+            "$ref": "#/components/schemas/Company"
+          },
+          "email": {
+            "type": "string"
+          },
+          "employee_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The person's own employee record, if there is one."
+          },
+          "is_admin": {
+            "type": "boolean"
+          },
+          "is_hr": {
+            "type": "boolean"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale"
+          }
+        }
+      },
+      "NewEmployee": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmployeeInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "contract": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/FirstContract",
+                    "description": "An open-ended contract from the hire date."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "department_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "These three change later only through job changes."
+              },
+              "manager_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "position_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              }
+            }
+          }
+        ]
+      },
+      "NewPassword": {
+        "type": "object",
+        "required": [
+          "password"
+        ],
+        "properties": {
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "NewPayrollRun": {
+        "type": "object",
+        "required": [
+          "period"
+        ],
+        "properties": {
+          "period": {
+            "type": "string"
+          }
+        }
+      },
+      "Notification": {
+        "type": "object",
+        "description": "One thing that happened. The reader's language words `kind` with the values.",
+        "required": [
+          "id",
+          "kind",
+          "link",
+          "read",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "UTC, RFC 3339."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string",
+            "description": "The page it is about."
+          },
+          "month": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "YYYY-MM."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Notifications": {
+        "type": "object",
+        "description": "The newest ones; `unread` counts all.",
+        "required": [
+          "unread",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
+          },
+          "unread": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "OrgUnit": {
+        "type": "object",
+        "description": "A department or a position.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OrgUnitInput": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_Account": {
+        "type": "object",
+        "description": "One page of a list; `next` is the cursor of the following one.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "email",
+                "is_admin",
+                "is_hr",
+                "status"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "is_admin": {
+                  "type": "boolean"
+                },
+                "is_hr": {
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "$ref": "#/components/schemas/AccountStatus"
+                }
+              }
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_AuditEntry": {
+        "type": "object",
+        "description": "One page of a list; `next` is the cursor of the following one.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "Who did what. Field names only, never their values.",
+              "required": [
+                "id",
+                "at",
+                "action",
+                "fields"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "description": "UTC, RFC 3339."
+                },
+                "employee": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "employee_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "id": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_DirectoryEntry": {
+        "type": "object",
+        "description": "One page of a list; `next` is the cursor of the following one.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "What everyone may know about a colleague.",
+              "required": [
+                "id",
+                "number",
+                "full_name"
+              ],
+              "properties": {
+                "department": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "department_ar": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "department_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "full_name": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "manager": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The manager's name."
+                },
+                "manager_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "number": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "position": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "position_ar": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "position_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "work_email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_LeaveRequest": {
+        "type": "object",
+        "description": "One page of a list; `next` is the cursor of the following one.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A request as far as the viewer may know it: what is hidden from them is null.",
+              "required": [
+                "id",
+                "employee_id",
+                "employee",
+                "start_date",
+                "end_date",
+                "starts_midday",
+                "ends_midday",
+                "half_days",
+                "status",
+                "may_decide",
+                "may_cancel"
+              ],
+              "properties": {
+                "decision_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "employee": {
+                  "type": "string"
+                },
+                "employee_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "end_date": {
+                  "type": "string"
+                },
+                "ends_midday": {
+                  "type": "boolean"
+                },
+                "half_days": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "leave_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "leave_type_ar": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "leave_type_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "may_cancel": {
+                  "type": "boolean"
+                },
+                "may_decide": {
+                  "type": "boolean"
+                },
+                "private_note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "start_date": {
+                  "type": "string"
+                },
+                "starts_midday": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "pending, approved, rejected or cancelled."
+                }
+              }
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_PayAdjustment": {
+        "type": "object",
+        "description": "One page of a list; `next` is the cursor of the following one.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "employee_id",
+                "employee",
+                "amount_minor",
+                "reason",
+                "source"
+              ],
+              "properties": {
+                "amount_minor": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "employee": {
+                  "type": "string"
+                },
+                "employee_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "for_period": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The month a correction is for."
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "run_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "description": "The finalized run that paid it."
+                },
+                "source": {
+                  "type": "string",
+                  "description": "manual or correction."
+                }
+              }
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_Payslip": {
+        "type": "object",
+        "description": "One page of a list; `next` is the cursor of the following one.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Slip"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "run_id",
+                    "period",
+                    "status",
+                    "currency",
+                    "currency_decimals"
+                  ],
+                  "properties": {
+                    "currency": {
+                      "type": "string"
+                    },
+                    "currency_decimals": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "period": {
+                      "type": "string"
+                    },
+                    "run_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "PasswordChange": {
+        "type": "object",
+        "required": [
+          "current",
+          "password"
+        ],
+        "properties": {
+          "current": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "PayAdjustment": {
+        "type": "object",
+        "required": [
+          "id",
+          "employee_id",
+          "employee",
+          "amount_minor",
+          "reason",
+          "source"
+        ],
+        "properties": {
+          "amount_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "employee": {
+            "type": "string"
+          },
+          "employee_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "for_period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The month a correction is for."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The finalized run that paid it."
+          },
+          "source": {
+            "type": "string",
+            "description": "manual or correction."
+          }
+        }
+      },
+      "PayAdjustmentInput": {
+        "type": "object",
+        "required": [
+          "employee_id",
+          "amount_minor",
+          "reason"
+        ],
+        "properties": {
+          "amount_minor": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Added to the pay; negative takes away."
+          },
+          "employee_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Printed on the payslip."
+          }
+        }
+      },
+      "PayComponent": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PayKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "percent_bp": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PayComponentInput": {
+        "type": "object",
+        "description": "Exactly one of the amount and the percentage of the base.",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PayKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "percent_bp": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PayKind": {
+        "type": "string",
+        "enum": [
+          "earning",
+          "deduction"
+        ]
+      },
+      "PayRule": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brackets",
+          "position",
+          "enabled"
+        ],
+        "properties": {
+          "brackets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bracket"
+            }
+          },
+          "cap_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PayRuleInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "brackets",
+          "position",
+          "enabled"
+        ],
+        "properties": {
+          "brackets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bracket"
+            },
+            "description": "In ascending `over_minor` order."
+          },
+          "cap_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PayrollRun": {
+        "type": "object",
+        "required": [
+          "id",
+          "period",
+          "status",
+          "payslips",
+          "gross_minor",
+          "net_minor"
+        ],
+        "properties": {
+          "gross_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "net_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "payslips": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "period": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "draft or finalized."
+          }
+        }
+      },
+      "PayrollRunDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PayrollRun"
+          },
+          {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Payslip"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Payslip": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Slip"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "run_id",
+              "period",
+              "status",
+              "currency",
+              "currency_decimals"
+            ],
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "currency_decimals": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "period": {
+                "type": "string"
+              },
+              "run_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "PayslipLine": {
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "amount_minor"
+        ],
+        "properties": {
+          "amount_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fixed_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PayKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "label_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "percent_bp": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Preferences": {
+        "type": "object",
+        "required": [
+          "locale"
+        ],
+        "properties": {
+          "locale": {
+            "$ref": "#/components/schemas/Locale"
+          }
+        }
+      },
+      "Private": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bank_account": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "birth_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "emergency_contact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "national_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "personal_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Send back what was read; a save made from an older record is refused."
+          }
+        }
+      },
+      "Purpose": {
+        "type": "string",
+        "enum": [
+          "invite",
+          "reset"
+        ]
+      },
+      "ReadInput": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "and_older": {
+            "type": "boolean",
+            "description": "Also everything before it."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Setup": {
+        "type": "object",
+        "required": [
+          "company_name",
+          "time_zone",
+          "currency",
+          "currency_decimals",
+          "work_days",
+          "email",
+          "password"
+        ],
+        "properties": {
+          "company_name": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code."
+          },
+          "currency_decimals": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "An IANA name such as Africa/Cairo."
+          },
+          "work_days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "1 is Monday, 7 is Sunday."
+          }
+        }
+      },
+      "SetupState": {
+        "type": "object",
+        "required": [
+          "needed",
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "boolean",
+            "description": "Whether this server can send email."
+          },
+          "needed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Slip": {
+        "type": "object",
+        "description": "What is calculated, and frozen with the run. A draft is compared with a new one of these.",
+        "required": [
+          "employee_id",
+          "employee_name",
+          "work_days",
+          "period_half_days",
+          "paid_half_days",
+          "unpaid_half_days",
+          "base_minor",
+          "gross_minor",
+          "deductions_minor",
+          "net_minor",
+          "lines"
+        ],
+        "properties": {
+          "base_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "deductions_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "employee_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "employee_name": {
+            "type": "string"
+          },
+          "gross_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayslipLine"
+            }
+          },
+          "net_minor": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "paid_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "period_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "position_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position_title_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unpaid_half_days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "work_days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      }
+    }
+  }
+}

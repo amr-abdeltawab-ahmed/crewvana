@@ -1,0 +1,93 @@
+name: crewvana
+
+x-database-url: &database-url
+  DATABASE_URL: postgres://crewvana:${POSTGRES_PASSWORD:?add the password to .env, see .env.example}@db/crewvana
+
+services:
+  db:
+    image: postgres:19.0-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: crewvana
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?add the password to .env, see .env.example}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: the temporary server of the first start listens on the socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "crewvana"]
+      interval: 2s
+      retries: 60
+
+  app:
+    image: crewvana
+    build:
+      context: .
+      args:
+        CARGO_BUILD_JOBS: ${CARGO_BUILD_JOBS:-default}
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      <<: *database-url
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?add the key to .env, see .env.example}
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_FROM: ${SMTP_FROM:-hr@example.com}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # The image has no shell and no curl; the binary checks itself.
+      test: ["CMD", "/crewvana", "health"]
+      interval: 3s
+      retries: 20
+
+  # Shows the email instead of sending it, see .env.example.
+  mailpit:
+    image: axllent/mailpit:v1.31
+    profiles: [mail]
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+
+  # docker compose --profile test run --build --rm test
+  test:
+    image: crewvana-test
+    build:
+      context: .
+      target: test
+      args:
+        CARGO_BUILD_JOBS: ${CARGO_BUILD_JOBS:-default}
+    profiles: [test]
+    mem_limit: 3g
+    environment: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # The browser flow, against the running and freshly seeded `app`, without SMTP:
+  #   DEMO_PASSWORD=... docker compose run --rm --build e2e
+  # It finalizes this month's payroll, so it passes once per seed.
+  e2e:
+    image: crewvana-e2e
+    build:
+      context: .
+      target: e2e
+    profiles: [e2e]
+    mem_limit: 1g
+    shm_size: 256m
+    init: true
+    # The app is then at http://localhost:8080, as a person sees it. Chromium forces HTTPS on some other names.
+    network_mode: service:app
+    environment:
+      E2E_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  postgres:
